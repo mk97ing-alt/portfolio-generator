@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Generator - 使用示例</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #3b82f6, #1e40af, #1e3a8a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #f9fafb;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #1e3a8a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #1e3a8a;
+        }
+
+        .themes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .theme-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-preview {
+            display: flex;
+            height: 40px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .color-sample {
+            flex: 1;
+        }
+
+        .how-to-use {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(30, 58, 138, 0.3);
+            color: #1e3a8a;
+            margin: 60px 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #1e40af;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #60a5fa;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #60a5fa;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: #60a5fa;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(249, 250, 251, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.2rem; }
+            .feature-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Portfolio Generator</h1>
+            <div class="subtitle">个人作品集网页生成器</div>
+            <p class="description">
+                一键生成美观、专业的个人作品集网页，8种精心设计的颜色主题任您选择。包含首页、技能、教育背景、工作经历、项目展示、证书技能、自我介绍等完整模块。
+            </p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="feature-title">8种颜色主题</h3>
+                <p>从经典蓝到科技蓝，8种精心设计的主题满足不同审美偏好，适用于各行各业的专业人士。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="feature-title">响应式设计</h3>
+                <p>完美适配桌面、平板、手机等各种设备，确保您的作品集在任何屏幕上都有出色的视觉效果。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="feature-title">动态效果</h3>
+                <p>包含渐变背景动画、平滑滚动、悬停效果等现代UI交互动画，提升用户体验。</p>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; font-size: 2.5rem; margin: 50px 0 30px; color: white;">颜色主题预览</h2>
+
+        <div class="themes">
+            <div class="theme-card">
+                <h3>主题1：经典蓝</h3>
+                <p style="color: #1e3a8a; margin: 10px 0;"><strong>商务、专业、稳重</strong></p>
+                <div class="color-preview">
+                    <div class="color-sample" style="background-color: #1e3a8a;"></div>
+                    <div class="color-sample" style="background-color: #dbeafe;"></div>
+                    <div class="color-sample" style="background-color: #f59e0b;"></div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <h3>主题2：清新绿</h3>
+                <p style="color: #1e3a8a; margin: 10px 0;"><strong>自然、环保、活力</strong></p>
+                <div class="color-preview">
+                    <div class="color-sample" style="background-color: #166534;"></div>
+                    <div class="color-sample" style="background-color: #dcfce7;"></div>
+                    <div class="color-sample" style="background-color: #fb923c;"></div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <h3>主题3：现代紫</h3>
+                <p style="color: #1e3a8a; margin: 10px 0;"><strong>创意、独特、科技感</strong></p>
+                <div class="color-preview">
+                    <div class="color-sample" style="background-color: #581c87;"></div>
+                    <div class="color-sample" style="background-color: #e9d5ff;"></div>
+                    <div class="color-sample" style="background-color: #eab308;"></div>
+                </div>
+            </div>
+
+            <div class="theme-card">
+                <h3>主题4：温暖橙</h3>
+                <p style="color: #1e3a8a; margin: 10px 0;"><strong>热情、友好、积极</strong></p>
+                <div class="color-preview">
+                    <div class="color-sample" style="background-color: #c2410c;"></div>
+                    <div class="color-sample" style="background-color: #fef3c7;"></div>
+                    <div class="color-sample" style="background-color: #166534;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="how-to-use">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px; color: #1e3a8a;">如何使用</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 30px; color: #4b5563;">
+                准备您的个人信息，选择喜欢的主题，即可生成专业的个人作品集网页
+            </p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>准备信息</h3>
+                    <p>收集您的姓名、职业、技能、教育背景、工作经历、项目经验等信息</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>选择主题</h3>
+                    <p>从8种精美颜色主题中选择最适合您风格的一个</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>生成网页</h3>
+                    <p>系统将根据您的信息和选择的主题生成完整的HTML网页</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>下载使用</h3>
+                    <p>下载生成的网页文件，即可发布或分享给他人</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <a href="#" class="cta-button" onclick="alert('现在您可以调用 Portfolio Generator 技能来创建您的个人作品集网页！\n\n只需提供您的个人信息并选择一个颜色主题即可。'); return false;">立即创建我的作品集</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Portfolio Generator | 专业简历网页生成工具</p>
+    </footer>
+</body>
+</html>
